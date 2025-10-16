@@ -1,0 +1,18 @@
+<h3>Your Quotes</h3> 
+<hr /> 
+<% @quotes.each do |quote| %> 
+    <div class="card bg-body-tertiary" style="margin-bottom:10px"> 
+    <div class="card-body"> 
+        <h5 class="card-title"><%= quote.quote_text %></h5> 
+        <p class="card-text">
+            Categories: 
+            <% quote.categories.each do |category| %>
+                <%= category.category_name %> 
+            <% end %>
+        </p>
+        <div>
+            <%= link_to 'Show', quote_path(quote) %>
+        </div>
+    </div> 
+    </div> 
+<% end %> 

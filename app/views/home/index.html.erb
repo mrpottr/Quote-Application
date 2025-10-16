@@ -1,0 +1,26 @@
+<h1>Hello! Welcome to MyQuote</h1>
+<p>This is the palace that made for the enthusiasts of philosophy</p>
+<h3> Recently added Quotes </h3>
+
+<hr />
+<% @quotes.each do |quote| %>
+    <div class="card bg-body-tertiary" style="margin-bottom:10px">
+    <p style="font-size: 18px; font-style: italic;">"<%= quote.quote_text %>"</p>
+        <small style="color: #555;">
+            - <%= "#{quote.philosopher.philosopher_first_name} #{quote.philosopher.philosopher_last_name}" %>
+            <% if quote.philosopher.philosopher_short_bio.present? %>
+               <em>Bio: <%= quote.philosopher.philosopher_short_bio %></em><br>
+            <% end %>
+            (<%= quote.philosopher.philosopher_birth_year %>
+            <% if quote.philosopher.philosopher_death_year.present? %>
+                - <%= quote.philosopher.philosopher_death_year %>
+            <% end %>
+            Published Year: <%= quote.quote_published_year %>
+            <br>
+            Uploaded by: <%= "#{quote.user.first_name} #{quote.user.last_name}" %>
+            <br>
+            Categories: <%= quote.categories.map(&:category_name).join(", ") %>
+        </small>
+            
+    </div>
+ <% end %>

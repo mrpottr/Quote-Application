@@ -1,0 +1,5 @@
+<p style="color: green"><%= notice %></p> 
+<p>Hello <%= session[:first_name] %></p> 
+<h3>Standard User Landing Page</h3>
+<p> General messages are waiting for you </p>
+<%= link_to "Edit your account details", edit_user_path(session[:user_id]) %>

@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  quote_text: MyText
+  quote_published_year: 2025-09-29
+  comment_by_owner: MyText
+  is_public: false
+  user: one
+  philosopher: one
+
+two:
+  quote_text: MyText
+  quote_published_year: 2025-09-29
+  comment_by_owner: MyText
+  is_public: false
+  user: two
+  philosopher: two

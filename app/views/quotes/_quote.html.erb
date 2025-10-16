@@ -1,0 +1,75 @@
+<div id="<%= dom_id quote %>">
+  <p>
+    <strong>Quote text:</strong>
+    <%= quote.quote_text %>
+  </p>
+
+  <p>
+    <strong>Philosopher first name </strong>
+    <%= quote.philosopher.philosopher_first_name %>
+  </p>
+
+  <p>
+    <strong>Philosopher last name </strong>
+    <%= quote.philosopher.philosopher_last_name %>
+  </p>
+
+  <% if quote.philosopher.philosopher_birth_year.present? %>
+    <p>
+      <strong>Birth year: </strong>
+      <%= quote.philosopher.philosopher_birth_year %>
+    </p>
+  <% end %> 
+
+  <% if quote.philosopher.philosopher_death_year.present? %>
+    <p>
+      <strong>Death year: </strong>
+      <%= quote.philosopher.philosopher_death_year %>
+    </p>
+  <% end %>
+  
+  <% if quote.philosopher.philosopher_short_bio.present? %>
+    <p>
+      <strong>Biography: </strong>
+      <%= quote.philosopher.philosopher_short_bio %>
+    </p>
+  <% end %> 
+
+  <p>
+    <strong>Quote published year:</strong>
+    <%= quote.quote_published_year %>
+  </p>
+
+  <p>
+    <strong>Comment by owner:</strong>
+    <%= quote.comment_by_owner %>
+  </p>
+
+  <ul>
+    <% if quote.quote_categories.any? %>
+      <% quote.quote_categories.includes(:category).each do |ri| %>
+        <strong> Category name:</strong>
+        <strong>
+        <%= ri.category.category_name %>
+        </strong>
+      <% end %>
+    <% else %>
+      <li> No categories included here </li>
+    <% end %>
+
+  <p>
+    <strong>Is public:</strong>
+    <%= quote.is_public %>
+  </p>
+
+  <p>
+    <strong>Uploaded by:</strong>
+    <%= "#{quote.user.first_name} #{quote.user.last_name}" %>
+  </p>
+
+  <p>
+    <strong>Philosopher:</strong>
+    <%= quote.philosopher_id %>
+  </p>
+
+</div>

@@ -1,0 +1,78 @@
+<!--
+<div id="<%= dom_id user %>">
+  <p>
+    <strong>First name:</strong>
+    <%= user.first_name %>
+  </p>
+
+  <p>
+    <strong>Last name:</strong>
+    <%= user.last_name %>
+  </p>
+
+  <p>
+    <strong>Email:</strong>
+    <%= user.email %>
+  </p>
+
+    <strong>Current Password: </strong><span class="text-danger">ENCRYPTED</span>
+      <!-- Remove the equal sign from the line below or remove the line completely -->
+      <% user.password_digest %>
+
+  <p>
+    <strong>Password digest:</strong>
+    <%= user.password_digest %>
+  </p>
+
+  <p>
+    <strong>Is admin:</strong>
+    <%= user.is_admin %>
+  </p>
+
+  <p>
+    <strong>Account status:</strong>
+    <%= user.account_status %>
+  </p>
+
+</div> -->
+
+<!-- new code starts from here -->
+
+<div id="<%= dom_id user %>" class="my-4">
+  
+  <div class="mb-3">
+    <label class="form-label"><strong>First name:</strong></label>
+    <div><%= user.first_name %></div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label"><strong>Last name:</strong></label>
+    <div><%= user.last_name %></div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label"><strong>Email:</strong></label>
+    <div><%= user.email %></div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label"><strong>Current Password:</strong></label>
+    <span class="text-danger">ENCRYPTED</span>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label"><strong>Account Type:</strong></label>
+    <div>
+      <% if user.is_admin %>
+        <span>Administrator</span>
+      <% else %>
+        <span>Standard User</span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label"><strong>Status:</strong></label>
+    <div><%= user.account_status %></div>
+  </div>
+</div>

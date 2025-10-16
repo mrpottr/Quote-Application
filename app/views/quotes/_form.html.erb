@@ -1,0 +1,164 @@
+<!--the new code is starting from here-->
+
+<% if @quote.errors.any? %>
+  <div class="alert alert-danger">
+    <ul>
+      <% @quote.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with(model: @quote, local: true) do |f| %>
+  <!-- Hidden field for user_id -->
+  <% if @quote.new_record? %>
+    <%= f.hidden_field :user_id, value: current_user.id %>
+  <% else %>
+    <%= f.hidden_field :user_id %>
+  <% end %>
+
+  <!-- Form fields associated with the recipes table -->
+  <div class="form-group" style="padding-bottom: 50px;">
+    <%= f.label :quote_text, "Type you quote here:" %>
+    <%= f.text_field :quote_text, placeholder: 'Quote', class: 'form-control' %>
+  </div>
+
+  <% if logged_in? && is_administrator? %>
+  <div class="form-group" style="padding-bottom: 10px;">
+    <label><strong>Uploaded by</strong></label>
+    <div><%= "#{@quote.user.first_name} #{@quote.user.last_name}" %></div>
+  </div>
+  <% end %>
+
+  <div class="form-group" style="padding-bottom: 10px;">
+    <%= f.label :quote_published_year, "Published year" %>
+    <%= f.text_area :quote_published_year, placeholder: 'Published year', class: 'form-control' %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 40px;">
+    <%= f.label :comment_by_owner, "Type your thoughts here:" %>
+    <%= f.text_area :comment_by_owner, placeholder: 'Comment of the publisher', class: 'form-control' %>
+  </div>
+
+  <div class="form-check" style="padding-bottom: 10px;">
+    <%= f.label :is_public do %>
+    Public
+    <%= f.check_box :is_public, class: "form-check-input" %>
+    <% end %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 20px;">
+    <%= f.label :philosopher_first_name, "Philosopher first name" %>
+    <%= f.text_area :philosopher_first_name, placeholder: 'first name of philosopher', class: 'form-control' %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 20px;">
+    <%= f.label :philosopher_last_name, "Philosopher last name" %>
+    <%= f.text_area :philosopher_last_name, placeholder: 'last name of philosopher', class: 'form-control' %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 20px;">
+    <%= f.label :philosopher_short_bio, "Philosopher short bio" %>
+    <%= f.text_area :philosopher_short_bio, placeholder: 'biography of philosopher', class: 'form-control' %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 5px;">
+    <%= f.label :philosopher_birth_year, "Philosopher birth year" %>
+    <%= f.number_field :philosopher_birth_year, placeholder: 'birth year of philosopher', class: 'form-control' %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 5px;">
+    <%= f.label :philosopher_death_year, "Philosopher death year" %>
+    <%= f.number_field :philosopher_death_year, placeholder: 'death year of philosopher', class: 'form-control' %>
+  </div>
+
+  <div id="category-container">
+    <% @quote.quote_categories.each do |quote_category| %>
+      <%= f.fields_for :quote_categories, quote_category do |ri| %>
+        <div class="category-field row mb-2">
+          <div class="col-auto">
+            <%= ri.label :category_id, "Category", class: "form-label d-inline-block me-2" %>
+            <%= ri.select :category_id, Category.all.collect { |cat| [cat.category_name, cat.id] }, { include_blank: true }, class: "form-control d-inline-block" %>
+          </div>
+
+          <div class="col-auto align-self-end">
+            <%= ri.hidden_field :_destroy, value: "0", class: "_destroy-field" %>
+            <%= link_to '[-] Remove this category', '#', class: 'remove-category', style: "color: red; text-decoration: none;" %> <!-- Allow users to remove a field -->
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="mt-3">
+    <%= link_to '[+] Add new category', '#', class: 'add-category', style: "color: green; text-decoration: none" %>
+  </div>
+
+  <!-- Hidden template for adding new categories -->
+  <div id="category-template" style="display: none;">
+    <div class="category-field row mb-2">
+      <div class="col-auto">
+        <label class="form-label d-inline-block me-2">Category</label>
+        <select name="quote[quote_categories_attributes][NEW_RECORD][category_id]" class="form-control d-inline-block">
+          <option value="">Select a category</option>
+          <% Category.all.each do |cat| %>
+            <option value="<%= cat.id %>"><%= cat.category_name %></option>
+          <% end %>
+        </select>
+      </div>
+      <div class="col-auto align-self-end">
+        <input type="hidden" name="quote[quote_categories_attributes][NEW_RECORD][_destroy]" value="0" class="_destroy-field">
+        <a href="#" class="remove-category" style="color: red; text-decoration: none;">[-] Remove this category</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <%= f.submit (@quote.new_record? ? 'Create Quote' : 'Update Quote'), class: 'btn btn-primary btn-lg' %>
+  </div>
+<% end %>
+
+
+<script>
+(function() {
+  function bindQuoteCategoryHandlers() {
+    if (window.__quoteCategoryHandlersBound) return;
+    window.__quoteCategoryHandlersBound = true;
+
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.classList.contains('remove-category')) {
+        e.preventDefault();
+
+        const categoryFields = document.querySelectorAll('.category-field');
+        if (categoryFields.length > 1) {
+          const field = e.target.closest('.category-field');
+          const destroyInput = field.querySelector('input._destroy-field');
+          if (destroyInput) {
+            destroyInput.value = '1';
+            field.style.display = 'none';
+          }
+        } else {
+          alert('You must include at least one category here');
+        }
+      }
+    });
+
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.classList.contains('add-category')) {
+        e.preventDefault();
+
+        let template = document.getElementById('category-template').innerHTML;
+        const time = new Date().getTime();
+        template = template.replace(/NEW_RECORD/g, time); // Replace placeholder in name/id attributes
+
+        document.getElementById('category-container').insertAdjacentHTML('beforeend', template);
+      }
+    });
+  }
+
+  // Support both full reloads and Turbo page transitions
+  document.addEventListener('DOMContentLoaded', bindQuoteCategoryHandlers);
+  document.addEventListener('turbo:load', bindQuoteCategoryHandlers);
+})();
+</script>
