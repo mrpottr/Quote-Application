@@ -1,6 +1,3 @@
-#<% content_for :title, "Editing user" %>
-#<h1>Editing user</h1>
-
 <div style="padding-top: 10px;">
 <% if logged_in? && is_administrator? %>
   <h3>Update User Details</h3>
@@ -13,8 +10,8 @@
 <% if logged_in? && is_administrator? %>
 <div style="padding-top: 10px;">
 <div>
-  <%= link_to "Show this user", @user %> |
-  <%= link_to "Back to users", users_path %>
+  <%= link_to "Show this user", @user, class: 'btn btn-success btn-sm' %> 
+  <%= link_to "Back to users", users_path, class: 'btn btn-success btn-sm' %>
 </div>
 </div>
 <% end %>
