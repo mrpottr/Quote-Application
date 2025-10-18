@@ -11,6 +11,7 @@ class ApplicationController < ActionController::Base
     def is_administrator? 
         session[:is_admin] 
     end
+    #the helper method figures out whether the user who trying to log in to the system is previously registered user or not
 private
     def require_login 
         unless logged_in? 
@@ -19,3 +20,4 @@ private
         end
     end
 end
+ #This method links a non-registered user to the login path and provides an error message 

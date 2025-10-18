@@ -22,3 +22,6 @@ class SessionsController < ApplicationController
         redirect_to root_path, notice: "Logged out successfully!" 
     end 
 end
+#the create functiona bove figures out whether the person that trying to log in to the system is a current user, is he/she an admin of the system
+#and is his/her account is active or not. if the user account is banned or suspeneded, the system wont let the user to log in. and if the user isn't a
+#registered user, it pops up an error message as invalid email or password. otherwise, prints a message as logged in successfully

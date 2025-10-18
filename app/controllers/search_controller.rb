@@ -9,3 +9,5 @@ class SearchController < ApplicationController
     end 
   end
 end
+#this function enables user to find quote by the search tab via using the category.
+#this function goes through the database and returns with the respective results

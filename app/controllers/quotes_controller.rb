@@ -34,16 +34,16 @@ class QuotesController < ApplicationController
      # return
     #end
 
-    @quote.quote_categories.build if @quote.quote_categories.empty?
+    @quote.quote_categories.build if @quote.quote_categories.empty?  #enables the edit functionality of the quote
   end
 
   # POST /quotes or /quotes.json
-  def create
+  def create  #enables the create function to create a new quote
     @quote = Quote.new(quote_params)
 
     respond_to do |format|
       if @quote.save
-        format.html { redirect_to @quote, notice: "Quote was successfully created." }
+        format.html { redirect_to @quote, notice: "Quote was successfully created." } #prints message after creating the quote
         format.json { render :show, status: :created, location: @quote }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -53,7 +53,7 @@ class QuotesController < ApplicationController
   end
 
   # PATCH/PUT /quotes/1 or /quotes/1.json
-  def update
+  def update  #enables the function to edit the quote
     respond_to do |format|
       if @quote.update(quote_params)
         format.html { redirect_to @quote, notice: "Quote was successfully updated.", status: :see_other }
@@ -66,11 +66,11 @@ class QuotesController < ApplicationController
   end
 
   # DELETE /quotes/1 or /quotes/1.json
-  def destroy
+  def destroy   #enables the function to delete a quote
     @quote.destroy!
 
     respond_to do |format|
-      format.html { redirect_to quotes_path, notice: "Quote was successfully destroyed.", status: :see_other }
+      format.html { redirect_to quotes_path, notice: "Quote was successfully deleted.", status: :see_other }
       format.json { head :no_content }
     end
   end
@@ -87,8 +87,8 @@ class QuotesController < ApplicationController
       params.require(:quote).permit(:quote_text, :quote_published_year, :comment_by_owner, :is_public, :user_id, philosopher_attributes: [:id, :philosopher_first_name, :philosopher_last_name, :philosopher_birth_year, :philosopher_death_year], quote_categories_attributes: [:id, :quote_id, :category_id, :_destroy])
     end
 
-    #added tdy (13/10)
-    def authorize_edit
+    #added on (13/10)
+    def authorize_edit  #prints an error message and links user to the login path if user didn't sign in first
       unless logged_in?
         flash[:error] = "You must be logged in to access this section."
         redirect_to login_path
@@ -100,14 +100,14 @@ class QuotesController < ApplicationController
       end
     end
 
-    def restrict_admin_creation
+    def restrict_admin_creation  #prints an error message and links the admin to the quotes path as the admin can't create new quotes
       if is_administrator?
         flash[:error] = "Admins cannot create quotes."
         redirect_to quotes_path
       end
     end
 
-    def require_login
+    def require_login  #if the user logged in to a page that requires to sign in first before sign in to the system, this will prints error message while links user to the login path
       unless logged_in?
         flash[:error] = "You must be logged in to access this section."
         redirect_to login_path
