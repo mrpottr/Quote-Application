@@ -4,9 +4,9 @@
     <%= text_field_tag :category_query, params[:category_query], placeholder: 'Enter a category (eg: Aesthetics)', class: "form-control" %> 
     </div> 
     <%= submit_tag 'Search Quotes', class: "btn btn-primary" %> 
-<% end %>
+<% end %>  <!--this code provides ability to search for quote by a name of a category-->
 
-<% if params[:category_query].present? %>
+<% if params[:category_query].present? %>  
     <% if @quotes.present? %> 
         <h4 style="padding-top: 15px;">Results:</h4>
             <% @quotes.each do |quote| %> 
@@ -39,3 +39,5 @@
         <p>No quotes found under this category.</p> 
     <% end %> 
 <% end %>
+<!--if the searched category exists in the database, this function returns the necessary quotes for the category that the user searched
+with its other information. otherwise it prints an error message as saying no quotes found-->

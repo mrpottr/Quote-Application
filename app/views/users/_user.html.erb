@@ -2,7 +2,7 @@
 
 <div id="<%= dom_id user %>" class="my-4">
   
-  <div class="mb-3">
+  <div class="mb-3">  <!--when admin clicks on manage user buttons of each user, this required information will be print-->
     <label class="form-label"><strong>First name:</strong></label>
     <div><%= user.first_name %></div>
   </div>
@@ -19,7 +19,7 @@
 
   <div class="mb-3">
     <label class="form-label"><strong>Current Password:</strong></label>
-    <span class="text-danger">ENCRYPTED</span>
+    <span class="text-danger">ENCRYPTED</span> <!--password is encrypted with dotted mark-->
   </div>
 
   <div class="mb-3">

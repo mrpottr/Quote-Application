@@ -1,12 +1,12 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
+  <div class="container-fluid">  <!--this code is designed to create the navigation bar in the header of each web page-->
     <!--<a class="navbar-brand" href="#">Navbar</a>-->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
+        <li class="nav-item"> <!--added navbar elements, lebeled and provided specific paths for each navbar button-->
         <li><%= link_to 'Home', root_path, class:"nav-link" %></li>
        <!--   <a class="nav-link active" aria-current="page" href="#">Home</a> -->
         </li>
@@ -24,7 +24,7 @@
           </li>
         <% end %>
         <% if logged_in? %>
-          <li class="nav-item">
+          <li class="nav-item">  <!--sign out option to logout from the system-->
             <%= button_to "Sign Out", logout_path, method: :delete, class:"btn btn-link nav-link" %>
           </li>
         <% end %>
@@ -33,11 +33,11 @@
         </li>
 
         <% if logged_in? && !is_administrator? %>
-        <li class="nav-item dropdown">
+        <li class="nav-item dropdown">  <!--created the dropdown menu option to select the opton that the standard user wants-->
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               User
           </a>
-          <ul class="dropdown-menu">
+          <ul class="dropdown-menu">  <!--menu options-->
             <%= link_to "My Account", userhome_path, class:"dropdown-item" %> 
             <%= link_to "My Quotes", your_quotes_path, class:"dropdown-item" %>
              <%= link_to "Add new quote", new_quote_path, class:"dropdown-item" %>
@@ -49,7 +49,7 @@
         <% end %>
 
         <% if logged_in? && is_administrator? %> 
-          <li class="nav-item dropdown"> 
+          <li class="nav-item dropdown">  <!--menu options for admin-->
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a> 
             <ul class="dropdown-menu"> 
               <%= link_to "Admin Home", admin_path, class:"dropdown-item" %> 

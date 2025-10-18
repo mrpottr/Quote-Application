@@ -3,7 +3,7 @@
 <h3>Manage Users</h3>
 
 <div id="users">
-  <% @users.each do |user| %>
+  <% @users.each do |user| %> 
     <div class="user card mb-4">
       <div class="card-body">
         <p class="card-text"><span style="font-weight: 600;">First Name:</span> <%= user.first_name %></p>
@@ -13,7 +13,7 @@
         <a href="<%= user_path(user) %>" class="btn btn-primary">Manage User</a>
       </div>
     </div>
-
+<!-- when admin click on the manage users button from the dropdownn menu from the header, the details and button above will appear for each user-->
     <!--
       <p>
         <%= link_to "Show this user", user %>

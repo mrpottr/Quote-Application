@@ -17,7 +17,7 @@
   <% else %>
     <%= f.hidden_field :user_id %>
   <% end %>
-
+<!--asks necessary information from user to create the quote-->
   <!-- Form fields associated with the recipes table -->
   <div class="form-group" style="padding-bottom: 50px;">
     <%= f.label :quote_text, "Type you quote here:" %>
@@ -73,7 +73,7 @@
     <%= f.number_field :philosopher_death_year, placeholder: 'death year of philosopher', class: 'form-control' %>
   </div>
 
-  <div id="category-container">
+  <div id="category-container">  <!--provides ability to remove a category column from the quote creation page-->
     <% @quote.quote_categories.each do |quote_category| %>
       <%= f.fields_for :quote_categories, quote_category do |ri| %>
         <div class="category-field row mb-2">
@@ -91,7 +91,7 @@
     <% end %>
   </div>
 
-  <div class="mt-3">
+  <div class="mt-3"> <!--labeled as add new category and it is visible on the quote creation page-->
     <%= link_to '[+] Add new category', '#', class: 'add-category', style: "color: green; text-decoration: none" %>
   </div>
 
@@ -114,13 +114,13 @@
     </div>
   </div>
 
-  <div class="mt-3">
+  <div class="mt-3"> <!--created button for create quote and update quote-->
     <%= f.submit (@quote.new_record? ? 'Create Quote' : 'Update Quote'), class: 'btn btn-primary btn-lg' %>
   </div>
 <% end %>
 
-
-<script>
+<!--this javascript code below creates the remove and add functions to add or remove a category from the form when user creates a quote-->
+<script> 
 (function() {
   function bindQuoteCategoryHandlers() {
     if (window.__quoteCategoryHandlersBound) return;

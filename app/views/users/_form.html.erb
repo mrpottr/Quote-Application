@@ -5,13 +5,13 @@
 
       <ul>
         <% user.errors.each do |error| %>
-          <li><%= error.full_message %></li>
+          <li><%= error.full_message %></li>  <!--error messages for each validations-->
         <% end %>
       </ul>
     </div>
   <% end %>
 
-  <div class="form-group" style="padding-bottom: 10px;">
+  <div class="form-group" style="padding-bottom: 10px;">  <!--create spaces to fill the required information to edit the user-->
     <%= form.text_field :first_name, placeholder: 'First Name', class: 'form-control', readonly: (logged_in? && is_administrator?) %>
   </div>
 
@@ -31,15 +31,15 @@
     <% if logged_in? && is_administrator? %>
       <%= form.label :is_admin do %>
         Admin Role
-      <%= form.check_box :is_admin %>
+      <%= form.check_box :is_admin %>  <!--create a checkbox option to mark if he's the admin-->
       <% end %>
     <% else %>
-      <%= form.hidden_field :is_admin, value: false %>
+      <%= form.hidden_field :is_admin, value: false %> <!--checkbox will be hidden if the user not an admin-->
     <% end %>
   </div>
 
   <div class="form-group" style="padding-bottom: 10px;">
-    <% if logged_in? && is_administrator? %>
+    <% if logged_in? && is_administrator? %> <!--ths part will only appears for the administrator of the system-->
       <%= form.select :account_status, ['Active', 'Suspended', 'Banned'], {}, class: 'form-control' %> 
     <% elsif logged_in? && !is_administrator? %>
       <%= form.hidden_field :account_status %> 
@@ -49,7 +49,7 @@
   </div>
 
   <div>
-  <% if logged_in? %>
+  <% if logged_in? %>  <!--submt and update buttons creation-->
         <%= form.submit 'Update', class: 'btn btn-primary' %>
   <% else %>
     <%= form.submit 'Submit', class: 'btn btn-primary' %>
