@@ -41,9 +41,10 @@
             <%= link_to "My Account", userhome_path, class:"dropdown-item" %> 
             <%= link_to "My Quotes", your_quotes_path, class:"dropdown-item" %>
              <%= link_to "Add new quote", new_quote_path, class:"dropdown-item" %>
+            <li><hr class="dropdown-divider"></li>
+            <li><%= link_to "Edit Profile", user_profile_path, class:"dropdown-item" %></li>
             <!--<li><hr class="dropdown-divider"></li>-->
             <!--<li><a class="dropdown-item" href="#">Add new quote</a></li> -->
-            <!--<%= link_to "Add New Quote", new_quote_path, class:"dropdown-item" %> -->
           </ul>
         </li>
         <% end %>
@@ -54,7 +55,9 @@
             <ul class="dropdown-menu"> 
               <%= link_to "Admin Home", admin_path, class:"dropdown-item" %> 
                 <li><%= link_to 'Manage Users', users_path, class:"dropdown-item" %></li>
-                <li><%= link_to "Manage Quotes", quotes_path, class:"dropdown-item" %></li> 
+                <li><%= link_to "Manage Quotes", quotes_path, class:"dropdown-item" %></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><%= link_to "Edit My Profile", admin_profile_path, class:"dropdown-item" %></li>
             </ul> 
           </li> 
         <% end %>

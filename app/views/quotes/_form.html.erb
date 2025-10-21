@@ -33,7 +33,7 @@
 
   <div class="form-group" style="padding-bottom: 10px;">
     <%= f.label :quote_published_year, "Published year" %>
-    <%= f.text_area :quote_published_year, placeholder: 'Published year', class: 'form-control' %>
+    <%= f.date_field :quote_published_year, placeholder: 'Published year', class: 'form-control' %>
   </div>
 
   <div class="form-group" style="padding-bottom: 40px;">
@@ -47,7 +47,7 @@
     <%= f.check_box :is_public, class: "form-check-input" %>
     <% end %>
   </div>
-
+<!--
   <div class="form-group" style="padding-bottom: 20px;">
     <%= f.label :philosopher_first_name, "Philosopher first name" %>
     <%= f.text_area :philosopher_first_name, placeholder: 'first name of philosopher', class: 'form-control' %>
@@ -71,7 +71,43 @@
   <div class="form-group" style="padding-bottom: 5px;">
     <%= f.label :philosopher_death_year, "Philosopher death year" %>
     <%= f.number_field :philosopher_death_year, placeholder: 'death year of philosopher', class: 'form-control' %>
+  </div> -->
+
+  <!--added this part on 21/10-->
+  <%= f.fields_for :philosopher, @quote.philosopher || @quote.build_philosopher do |p| %>
+  
+  <div class="form-group" style="padding-bottom: 20px;">
+    <!--<%# Note: We use p.label and p.text_area with the *Philosopher's* attribute names (e.g., :first_name) %>-->
+    <%= p.label :philosopher_first_name, "Philosopher first name" %>
+    <%= p.text_area :philosopher_first_name, placeholder: 'first name of philosopher', class: 'form-control' %>
   </div>
+
+  <div class="form-group" style="padding-bottom: 20px;">
+    <%= p.label :philosopher_last_name, "Philosopher last name" %>
+    <%= p.text_area :philosopher_last_name, placeholder: 'last name of philosopher', class: 'form-control' %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 20px;">
+    <%= p.label :philosopher_short_bio, "Philosopher short bio" %>
+    <%= p.text_area :philosopher_short_bio, placeholder: 'biography of philosopher', class: 'form-control' %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 5px;">
+    <%= p.label :philosopher_birth_year, "Philosopher birth year" %>
+    <%= p.date_field :philosopher_birth_year, placeholder: 'birth year of philosopher', class: 'form-control', required: true %>
+  </div>
+
+  <div class="form-group" style="padding-bottom: 5px;">
+    <%= p.label :philosopher_death_year, "Philosopher death year" %>
+    <%= p.date_field :philosopher_death_year, placeholder: 'death year of philosopher', class: 'form-control' %>
+  </div>
+  
+  <%# Include the ID if updating an existing philosopher %>
+  <%= p.hidden_field :id if p.object.try(:persisted?) %>
+
+<% end %>
+
+  <!--ends from here-->
 
   <div id="category-container">  <!--provides ability to remove a category column from the quote creation page-->
     <% @quote.quote_categories.each do |quote_category| %>

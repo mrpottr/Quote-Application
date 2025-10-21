@@ -40,6 +40,18 @@ class QuotesController < ApplicationController
   # POST /quotes or /quotes.json
   def create  #enables the create function to create a new quote
     @quote = Quote.new(quote_params)
+    
+    # Ensure philosopher_birth_year is properly formatted
+    if @quote.philosopher && @quote.philosopher.philosopher_birth_year.present?
+      begin
+        # Convert to Date if it's a string
+        if @quote.philosopher.philosopher_birth_year.is_a?(String)
+          @quote.philosopher.philosopher_birth_year = Date.parse(@quote.philosopher.philosopher_birth_year)
+        end
+      rescue ArgumentError
+        @quote.philosopher.errors.add(:philosopher_birth_year, "must be a valid date")
+      end
+    end
 
     respond_to do |format|
       if @quote.save
@@ -84,7 +96,7 @@ class QuotesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def quote_params
-      params.require(:quote).permit(:quote_text, :quote_published_year, :comment_by_owner, :is_public, :user_id, philosopher_attributes: [:id, :philosopher_first_name, :philosopher_last_name, :philosopher_birth_year, :philosopher_death_year], quote_categories_attributes: [:id, :quote_id, :category_id, :_destroy])
+      params.require(:quote).permit(:quote_text, :quote_published_year, :comment_by_owner, :is_public, :user_id, philosopher_attributes: [:id, :philosopher_first_name, :philosopher_last_name, :philosopher_short_bio, :philosopher_birth_year, :philosopher_death_year], quote_categories_attributes: [:id, :quote_id, :category_id, :_destroy])
     end
 
     #added on (13/10)
