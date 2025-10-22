@@ -9,7 +9,7 @@
 <%= render "form", user: @user %>
 <% if logged_in? && is_administrator? %>
 <div style="padding-top: 10px;">
-<div>
+<div>  <!--navigate to respective paths as labeled-->
   <%= link_to "Show this user", @user, class: 'btn btn-success btn-sm' %> 
   <%= link_to "Back to users", users_path, class: 'btn btn-success btn-sm' %>
 </div>

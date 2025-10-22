@@ -5,8 +5,7 @@ class QuotesController < ApplicationController
   before_action :restrict_admin_creation, only: %i[new create]
   # GET /quotes or /quotes.json
   def index
-    #@quotes = Quote.all //not this one
-    #@quotes = current_user.quotes //uncomment this if i want (13/10)
+    
     if is_administrator?
       @quotes = Quote.all
     else
@@ -25,14 +24,7 @@ class QuotesController < ApplicationController
   end
 
   # GET /quotes/1/edit
-  def edit #added 13/10
-    #begin
-     # @quote = Quote.find(params[:id])
-    #rescue ActiveRecord::RecordNotFound
-     # flash[:error] = "Quote not found."
-     # redirect_to quotes_path
-     # return
-    #end
+  def edit 
 
     @quote.quote_categories.build if @quote.quote_categories.empty?  #enables the edit functionality of the quote
   end
@@ -44,7 +36,7 @@ class QuotesController < ApplicationController
     # Ensure philosopher_birth_year is properly formatted
     if @quote.philosopher && @quote.philosopher.philosopher_birth_year.present?
       begin
-        # Convert to Date if it's a string
+        # Convert to Date if it's a string (te data type for birth year and death year is date)
         if @quote.philosopher.philosopher_birth_year.is_a?(String)
           @quote.philosopher.philosopher_birth_year = Date.parse(@quote.philosopher.philosopher_birth_year)
         end
@@ -54,7 +46,7 @@ class QuotesController < ApplicationController
     end
 
     respond_to do |format|
-      if @quote.save
+      if @quote.save    #this function saves the created new quote
         format.html { redirect_to @quote, notice: "Quote was successfully created." } #prints message after creating the quote
         format.json { render :show, status: :created, location: @quote }
       else
@@ -94,12 +86,11 @@ class QuotesController < ApplicationController
       #@quote = Quote.find(params.expect(:id))
     end
 
-    # Only allow a list of trusted parameters through.
+    # Only allow a list of trusted parameters through (permit parameters).
     def quote_params
       params.require(:quote).permit(:quote_text, :quote_published_year, :comment_by_owner, :is_public, :user_id, philosopher_attributes: [:id, :philosopher_first_name, :philosopher_last_name, :philosopher_short_bio, :philosopher_birth_year, :philosopher_death_year], quote_categories_attributes: [:id, :quote_id, :category_id, :_destroy])
     end
 
-    #added on (13/10)
     def authorize_edit  #prints an error message and links user to the login path if user didn't sign in first
       unless logged_in?
         flash[:error] = "You must be logged in to access this section."

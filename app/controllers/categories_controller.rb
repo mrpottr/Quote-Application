@@ -1,25 +1,20 @@
 class CategoriesController < ApplicationController
   before_action :set_category, only: %i[ show edit update destroy ]
 
-  # GET /categories or /categories.json
   def index
     @categories = Category.all
   end
 
-  # GET /categories/1 or /categories/1.json
   def show   
   end
 
-  # GET /categories/new
   def new    #enables the function to create new category
     @category = Category.new
   end
 
-  # GET /categories/1/edit
   def edit     #enables the edit function
   end
 
-  # POST /categories or /categories.json
   def create    #this function creates a new category after user clicking on the "add new category" button
     @category = Category.new(category_params) 
 
@@ -34,7 +29,6 @@ class CategoriesController < ApplicationController
     end
   end
 
-  # PATCH/PUT /categories/1 or /categories/1.json
   def update   #this function helps to change a category name
     respond_to do |format|
       if @category.update(category_params)
@@ -46,8 +40,7 @@ class CategoriesController < ApplicationController
       end
     end
   end
-
-  # DELETE /categories/1 or /categories/1.json
+ 
   def destroy
     @category.destroy!  #this function provides the ability to delete a category
 

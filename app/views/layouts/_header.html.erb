@@ -3,13 +3,13 @@
     <!--<a class="navbar-brand" href="#">Navbar</a>-->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
-    </button>
+    </button>  <!--creates buttons for header-->
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item"> <!--added navbar elements, lebeled and provided specific paths for each navbar button-->
         <li><%= link_to 'Home', root_path, class:"nav-link" %></li>
        <!--   <a class="nav-link active" aria-current="page" href="#">Home</a> -->
-        </li>
+        </li> <!--creates navbar icons for both user types-->
         <li class="nav-item">
           <li><%= link_to 'About Us', about_path, class:"nav-link" %></li>
         </li>
@@ -29,7 +29,7 @@
           </li>
         <% end %>
         <li class="nav-item">
-          <a class="nav-link" href="/search">Search</a>
+          <a class="nav-link" href="/search">Search</a>  <!--search function for both user types-->
         </li>
 
         <% if logged_in? && !is_administrator? %>
@@ -37,7 +37,7 @@
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               User
           </a>
-          <ul class="dropdown-menu">  <!--menu options-->
+          <ul class="dropdown-menu">  <!--menu options creation for standard user in header-->
             <%= link_to "My Account", userhome_path, class:"dropdown-item" %> 
             <%= link_to "My Quotes", your_quotes_path, class:"dropdown-item" %>
              <%= link_to "Add new quote", new_quote_path, class:"dropdown-item" %>
@@ -50,7 +50,7 @@
         <% end %>
 
         <% if logged_in? && is_administrator? %> 
-          <li class="nav-item dropdown">  <!--menu options for admin-->
+          <li class="nav-item dropdown">  <!--menu options for admin users-->
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a> 
             <ul class="dropdown-menu"> 
               <%= link_to "Admin Home", admin_path, class:"dropdown-item" %> 
@@ -66,7 +66,7 @@
           <a class="nav-link disabled" aria-disabled="true">Disabled</a>
         </li> -->
       </ul>
-      <!--<form class="d-flex" role="search">
+      <!--<form class="d-flex" role="search"> 
         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
         <button class="btn btn-outline-success" type="submit">Search</button>
       </form>-->

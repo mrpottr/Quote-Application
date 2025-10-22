@@ -6,7 +6,7 @@
     <%= submit_tag 'Search Quotes', class: "btn btn-primary" %> 
 <% end %>  <!--this code provides ability to search for quote by a name of a category-->
 
-<% if params[:category_query].present? %>  
+<% if params[:category_query].present? %>  <!--drop down the necessary information to the searched category-->
     <% if @quotes.present? %> 
         <h4 style="padding-top: 15px;">Results:</h4>
             <% @quotes.each do |quote| %> 

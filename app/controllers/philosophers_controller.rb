@@ -1,30 +1,25 @@
 class PhilosophersController < ApplicationController
   before_action :set_philosopher, only: %i[ show edit update destroy ]
 
-  # GET /philosophers or /philosophers.json
   def index
     @philosophers = Philosopher.all
   end
 
-  # GET /philosophers/1 or /philosophers/1.json
   def show
   end
 
-  # GET /philosophers/new
-  def new
+  def new  #allows user to create a new philosopher while creating a new quote
     @philosopher = Philosopher.new
   end
 
-  # GET /philosophers/1/edit
-  def edit
+  def edit #allows to edit a philosopher 
   end
 
-  # POST /philosophers or /philosophers.json
   def create
     @philosopher = Philosopher.new(philosopher_params)
 
     respond_to do |format|
-      if @philosopher.save
+      if @philosopher.save  #saves the created philosopher
         format.html { redirect_to @philosopher, notice: "Philosopher was successfully created." }
         format.json { render :show, status: :created, location: @philosopher }
       else
@@ -34,9 +29,8 @@ class PhilosophersController < ApplicationController
     end
   end
 
-  # PATCH/PUT /philosophers/1 or /philosophers/1.json
   def update
-    respond_to do |format|
+    respond_to do |format|  #updates the philosopher information
       if @philosopher.update(philosopher_params)
         format.html { redirect_to @philosopher, notice: "Philosopher was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @philosopher }
@@ -47,9 +41,8 @@ class PhilosophersController < ApplicationController
     end
   end
 
-  # DELETE /philosophers/1 or /philosophers/1.json
   def destroy
-    @philosopher.destroy!
+    @philosopher.destroy!  #allows user to delete a philosopher
 
     respond_to do |format|
       format.html { redirect_to philosophers_path, notice: "Philosopher was successfully destroyed.", status: :see_other }
